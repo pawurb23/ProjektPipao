@@ -1,0 +1,75 @@
+erDiagram
+    TRENINGI_PLYWACKIE ||--o{ INTERWALY_PLYWACKIE : zawiera
+    STYLE_PLYWACKIE ||--o{ INTERWALY_PLYWACKIE : okresla
+    ZAWODY ||--o{ WYNIKI_ZAWODOW : zawiera
+    STYLE_PLYWACKIE ||--o{ WYNIKI_ZAWODOW : okresla
+    TRENINGI_SILOWE ||--o{ WPISY_SILOWE : zawiera
+    CWICZENIA ||--o{ WPISY_SILOWE : definiuje
+
+    TRENINGI_PLYWACKIE {
+        INTEGER id PK
+        TEXT data
+        INTEGER dlugosc_basenu_m
+        INTEGER dystans_calkowity_m
+        TEXT notatki
+    }
+
+    INTERWALY_PLYWACKIE {
+        INTEGER id PK
+        INTEGER trening_id FK
+        INTEGER styl_id FK
+        INTEGER powtorzenia
+        INTEGER dystans_odcinka_m
+        REAL czas_odcinka_sek
+        INTEGER przerwa_sek
+        TEXT opis
+    }
+
+    STYLE_PLYWACKIE {
+        INTEGER id PK
+        TEXT nazwa
+    }
+
+    ZAWODY {
+        INTEGER id PK
+        TEXT nazwa
+        TEXT typ_startu
+        TEXT data
+        INTEGER dlugosc_basenu_m
+    }
+
+    WYNIKI_ZAWODOW {
+        INTEGER id PK
+        INTEGER zawody_id FK
+        INTEGER styl_id FK
+        INTEGER dystans_m
+        REAL czas_sek
+    }
+
+    TRENINGI_SILOWE {
+        INTEGER id PK
+        TEXT data
+        TEXT notatki
+    }
+
+    CWICZENIA {
+        INTEGER id PK
+        TEXT nazwa
+        TEXT kategoria
+    }
+
+    WPISY_SILOWE {
+        INTEGER id PK
+        INTEGER trening_id FK
+        INTEGER cwiczenie_id FK
+        INTEGER serie
+        INTEGER powtorzenia
+        REAL ciezar_kg
+    }
+
+    OKRESY_PRZYGOTOWAWCZE {
+        INTEGER id PK
+        TEXT nazwa
+        TEXT data_od
+        TEXT data_do
+    }

@@ -1,0 +1,143 @@
+classDiagram
+    class OknoGlowne {
+        <<Prezentacja>>
+        -QTabWidget* zakladki
+        -WidokBasenu* widokBasenu
+        -WidokSilowni* widokSilowni
+        -WidokHistorii* widokHistorii
+        -WidokAnalityki* widokAnalityki
+    }
+
+    class WidokBasenu {
+        <<Prezentacja>>
+        -UslugaPlywania* uslugaPlywania
+        -zapiszTrening() void
+        -zapiszZawody() void
+    }
+
+    class WidokSilowni {
+        <<Prezentacja>>
+        -UslugaSilowni* uslugaSilowni
+        -zapiszTrening() void
+        -dodajCwiczenie() void
+    }
+
+    class WidokHistorii {
+        <<Prezentacja>>
+        -UslugaPlywania* uslugaPlywania
+        -UslugaSilowni* uslugaSilowni
+        -UslugaOkresow* uslugaOkresow
+        -odswiezListe() void
+        -filtrujPoOkresie() void
+    }
+
+    class WidokAnalityki {
+        <<Prezentacja>>
+        -UslugaAnalityki* uslugaAnalityki
+        -UslugaPlywania* uslugaPlywania
+        -UslugaSilowni* uslugaSilowni
+        -UslugaOkresow* uslugaOkresow
+        -rysujWykresy() void
+    }
+
+    class UslugaPlywania {
+        <<Uslugi>>
+        -RepozytoriumPlywania* repo
+        +zapiszTrening(TreningPlywacki t) WynikOperacji
+        +zapiszZawody(Zawody z) WynikOperacji
+        +pobierzTreningi(QDate od, QDate doDaty) QList~TreningPlywacki~
+        +pobierzZawody(QDate od, QDate doDaty) QList~Zawody~
+        +pobierzStyle() QList~StylPlywacki~
+        +usunTrening(int id) bool
+        +usunZawody(int id) bool
+    }
+
+    class UslugaSilowni {
+        <<Uslugi>>
+        -RepozytoriumSilowni* repo
+        +zapiszTrening(TreningSilowy t) WynikOperacji
+        +dodajCwiczenie(Cwiczenie c) WynikOperacji
+        +pobierzTreningi(QDate od, QDate doDaty) QList~TreningSilowy~
+        +pobierzCwiczenia() QList~Cwiczenie~
+        +usunTrening(int id) bool
+    }
+
+    class UslugaOkresow {
+        <<Uslugi>>
+        -RepozytoriumOkresow* repo
+        +dodajOkres(OkresPrzygotowawczy o) WynikOperacji
+        +pobierzOkresy() QList~OkresPrzygotowawczy~
+        +usunOkres(int id) bool
+    }
+
+    class UslugaAnalityki {
+        <<Uslugi>>
+        -RepozytoriumPlywania* repoPlywania
+        -RepozytoriumSilowni* repoSilowni
+        +analizujKorelacje(int cwiczenieId, int stylId, int dystansM, int basenM, QDate od, QDate doDaty) WynikKorelacji
+        +pobierzProgresSily(int cwiczenieId, QDate od, QDate doDaty) QList~PunktWykresu~
+        +pobierzDystansTygodniowy(QDate od, QDate doDaty) QList~PunktWykresu~
+        +formatujCzas(double sekundy) QString
+    }
+
+    class BazaDanych {
+        <<Dane>>
+        -QSqlDatabase db
+        +polacz(QString sciezka) bool
+        +inicjalizujTabele() bool
+        +pobierzPolaczenie() QSqlDatabase
+    }
+
+    class RepozytoriumPlywania {
+        <<Dane>>
+        -BazaDanych* baza
+        +dodajTrening(TreningPlywacki t) bool
+        +pobierzTreningi(QDate od, QDate doDaty) QList~TreningPlywacki~
+        +dodajZawody(Zawody z) bool
+        +pobierzZawody(QDate od, QDate doDaty) QList~Zawody~
+        +pobierzStyle() QList~StylPlywacki~
+        +usun(QString tabela, int id) bool
+    }
+
+    class RepozytoriumSilowni {
+        <<Dane>>
+        -BazaDanych* baza
+        +dodajTrening(TreningSilowy t) bool
+        +pobierzTreningi(QDate od, QDate doDaty) QList~TreningSilowy~
+        +dodajCwiczenie(Cwiczenie c) bool
+        +pobierzCwiczenia() QList~Cwiczenie~
+        +usunTrening(int id) bool
+    }
+
+    class RepozytoriumOkresow {
+        <<Dane>>
+        -BazaDanych* baza
+        +dodajOkres(OkresPrzygotowawczy o) bool
+        +pobierzOkresy() QList~OkresPrzygotowawczy~
+        +usunOkres(int id) bool
+    }
+
+    OknoGlowne *-- WidokBasenu
+    OknoGlowne *-- WidokSilowni
+    OknoGlowne *-- WidokHistorii
+    OknoGlowne *-- WidokAnalityki
+
+    WidokBasenu --> UslugaPlywania
+    WidokSilowni --> UslugaSilowni
+    WidokHistorii --> UslugaPlywania
+    WidokHistorii --> UslugaSilowni
+    WidokHistorii --> UslugaOkresow
+    WidokAnalityki --> UslugaAnalityki
+    WidokAnalityki --> UslugaPlywania
+    WidokAnalityki --> UslugaSilowni
+    WidokAnalityki --> UslugaOkresow
+
+    UslugaPlywania --> RepozytoriumPlywania
+    UslugaSilowni --> RepozytoriumSilowni
+    UslugaOkresow --> RepozytoriumOkresow
+    UslugaAnalityki --> RepozytoriumPlywania
+    UslugaAnalityki --> RepozytoriumSilowni
+
+    RepozytoriumPlywania --> BazaDanych
+    RepozytoriumSilowni --> BazaDanych
+    RepozytoriumOkresow --> BazaDanych
